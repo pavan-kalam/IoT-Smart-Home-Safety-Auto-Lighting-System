@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Smart Home Safety & Auto-Lighting System</h1>
+            <button class="btn logout-btn" onclick="logout()">Logout</button>
+            <div style="clear: both;"></div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>🌡️ Temperature & Humidity</h2>
+                <div class="sensor-value" id="temperature">--°C</div>
+                <div class="sensor-value" style="font-size: 1.5em;" id="humidity">--%</div>
+            </div>
+            
+            <div class="card">
+                <h2>👁️ Motion Detection</h2>
+                <div class="sensor-value" id="motion-status">--</div>
+                <span class="status inactive" id="motion-badge">No Motion</span>
+            </div>
+            
+            <div class="card">
+                <h2>🚪 Door Status</h2>
+                <div class="sensor-value" id="door-status">--</div>
+                <span class="status inactive" id="door-badge">Closed</span>
+            </div>
+            
+            <div class="card">
+                <h2>🔥 Fire Detection</h2>
+                <div class="sensor-value" id="flame-status">--</div>
+                <span class="status inactive" id="flame-badge">Safe</span>
+            </div>
+            
+            <div class="card">
+                <h2>💨 Air Quality</h2>
+                <div class="sensor-value" id="air-quality">--</div>
+                <span class="status inactive" id="air-badge">Good</span>
+            </div>
+            
+            <div class="card">
+                <h2>💡 Light Level</h2>
+                <div class="sensor-value" id="light-level">--</div>
+                <span class="status inactive" id="light-badge">Dark</span>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <h2>🎛️ Control Panel</h2>
+            <div style="margin: 15px 0;">
+                <label>Mode: </label>
+                <button class="btn" id="mode-btn" onclick="toggleMode()">Auto</button>
+                <span id="mode-status">Auto Mode Active</span>
+            </div>
+            <div style="margin: 15px 0;">
+                <label>Light Control: </label>
+                <button class="btn" id="light-btn" onclick="toggleLight()">Turn On</button>
+                <span id="light-status">Light: OFF</span>
+            </div>
+            <div style="margin: 15px 0;">
+                <label>Brightness: </label>
+                <input type="range" min="0" max="100" value="100" class="slider" id="brightness-slider" onchange="setBrightness(this.value)">
+                <span id="brightness-value">100%</span>
+            </div>
+            <div style="margin: 15px 0;">
+                <label>Home Mode: </label>
+                <button class="btn" id="home-mode-btn" onclick="toggleHomeMode()">Home</button>
+                <span id="home-mode-status">Someone Home</span>
+            </div>
+        </div>
+        
+        <div class="event-log">
+            <h2>📋 Event Log</h2>
+            <div id="event-list">Loading events...</div>
+        </div>
+    </div>
+    
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
+
